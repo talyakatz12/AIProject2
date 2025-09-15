@@ -1,0 +1,373 @@
+{
+  "name": "ProjectTalya2",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appYVl9PxExxRZhlv",
+          "mode": "list",
+          "cachedResultName": "n8n",
+          "cachedResultUrl": "https://airtable.com/appYVl9PxExxRZhlv"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblTlgmicp8YQiqKi",
+          "mode": "list",
+          "cachedResultName": "clients_table",
+          "cachedResultUrl": "https://airtable.com/appYVl9PxExxRZhlv/tblTlgmicp8YQiqKi"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "from": "={{ $json.form }}",
+            "gender": "={{ $json.gender }}",
+            "hobbies": "={{ $json.hobbies }}",
+            "email": "={{ $json.email }}",
+            "Name": "={{ $json.name }}",
+            "analysis": "={{ $json.text }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "from",
+              "displayName": "from",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "gender",
+              "displayName": "gender",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "זכר",
+                  "value": "זכר"
+                },
+                {
+                  "name": "נקבה",
+                  "value": "נקבה"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "hobbies",
+              "displayName": "hobbies",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Comment",
+              "displayName": "Comment",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "analysis",
+              "displayName": "analysis",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        48,
+        480
+      ],
+      "id": "51f5b2f0-059a-45bc-b7cc-dc05234a3ff0",
+      "name": "Create a record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "to8FF3tWYXGE5FN6",
+          "name": "Airtable Personal Access Token account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formTitle": "subscribe",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "name"
+            },
+            {
+              "fieldLabel": "form"
+            },
+            {
+              "fieldLabel": "gender",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "זכר"
+                  },
+                  {
+                    "option": "נקבה"
+                  },
+                  {}
+                ]
+              }
+            },
+            {
+              "fieldLabel": "hobbies",
+              "fieldType": "textarea"
+            },
+            {
+              "fieldLabel": "email",
+              "fieldType": "email"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        -320,
+        208
+      ],
+      "id": "416aef27-4487-47fc-bdce-7aa6c409146e",
+      "name": "On form submission",
+      "webhookId": "a8fb0c42-f94b-4075-962f-bd6d5d811bf8"
+    },
+    {
+      "parameters": {
+        "subject": "birthday gift",
+        "textContent": "={{ $json.fields.analysis }}",
+        "sender": "=taliakatz123456@gmail.com",
+        "receipients": "={{ $json.fields.email }}",
+        "additionalFields": {},
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-base.sendInBlue",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        496
+      ],
+      "id": "f1ab2560-f749-4caf-8c9f-41dc9b47b7d6",
+      "name": "Send a transactional email",
+      "credentials": {
+        "sendInBlueApi": {
+          "id": "Y9sgk61G3YUgLrPZ",
+          "name": "Brevo account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.form }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=צור ברכת יום הולדת עבור {{ $json.name }}.\nהמגדר של המקבל הוא: {{ $json.gender }} (זכר/נקבה).\nתחביבים אהובים: {{ $json.hobbies }}.\nכתוב ברכה בעברית חגיגית וידידותית, .\nאל תשתמש לעולם במילים \"מאחל\" או \"מאחלת\". \nסיים תמיד במשפט נייטרלי: \"באהבה, {{ $json.form }}.\n שהברכה תכתב בסגנון שמח ועליז ומתרגש כי זה בן אדם ממש חשובשהברכה תכתב בסגנון שמח ועליז ומתרגש כי זה בן אדם ממש חשוב "
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        32,
+        208
+      ],
+      "id": "cd810068-cf8b-4627-9055-b94209e78538",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.0-flash-001",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        176,
+        384
+      ],
+      "id": "2938316e-3a29-4f8e-aa62-e04b4ef769cf",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "MPa1WS7VsJISUvcF",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        288,
+        0
+      ],
+      "id": "d12e530c-d705-44fb-83be-fd3af74dad9f",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "הברכה נשלחה בהצלחה",
+        "completionMessage": "=תודה {{ $('Merge').item.json.form }}!\nבקרוב תוכל לראות אותה גם באימייל שלך.\nהנה הברכה שנשלחה:{{ $('Create a record').item.json.fields.analysis }}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.3,
+      "position": [
+        -192,
+        496
+      ],
+      "id": "fc54ee6b-1081-4a08-80db-1774ea900043",
+      "name": "Form",
+      "webhookId": "5c20d3a1-e550-4ab8-9719-5451aea4be60"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Create a record": {
+      "main": [
+        [
+          {
+            "node": "Send a transactional email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a transactional email": {
+      "main": [
+        [
+          {
+            "node": "Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Create a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "48cde32b-6cbf-415d-856a-d2000139aab2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ba067477af5dc2873cd19981264bbb8d6a6ec1c3258e1d79e648cd7545a6497b"
+  },
+  "id": "yPx5jXe0598U4x9t",
+  "tags": []
+}
